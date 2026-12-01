@@ -1,0 +1,13 @@
+{
+  "name": "aoc-2026",
+  "version": "1.0.0",
+  "description": "My solutions for Advent of Code 2026.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "new": "node scripts/new-day.js"
+  }
+}
