@@ -1,80 +1,27 @@
 // Advent of Code 2026, Day 2, Part 1
 // https://adventofcode.com/2026/day/2
 
-import { readInput } from "../lib/input.js";
+import { readInput } from '../lib/input.js';
 
-const input = readInput(import.meta.dirname);
-const STARTING_COLOR = "r";
-const distances = {
-  r: {
-    r: 6,
-    o: 1,
-    y: 2,
-    g: 3,
-    b: 4,
-    v: 5
-  },
-  o: {
-    r: 5,
-    o: 6,
-    y: 1,
-    g: 2,
-    b: 3,
-    v: 4
-  },
-  y: {
-    r: 4,
-    o: 5,
-    y: 6,
-    g: 1,
-    b: 2,
-    v: 3
-  },
-  g: {
-    r: 3,
-    o: 4,
-    y: 5,
-    g: 6,
-    b: 1,
-    v: 2
-  },
-  b: {
-    r: 2,
-    o: 3,
-    y: 4,
-    g: 5,
-    b: 6,
-    v: 1
-  },
-  v: {
-    r: 1,
-    o: 2,
-    y: 3,
-    g: 4,
-    b: 5,
-    v: 6
-  },
-};
+const program = readInput(import.meta.dirname);
+const STARTING_COLOR = 'r';
 
-let distanceTraveled = 0;
-let previousLetter = STARTING_COLOR;
+// The colours sit on a wheel in this order. Travelling means stepping forward
+// round it, and staying on the same colour is a full lap of 6.
+const WHEEL = 'roygbv';
+const distance = (from, to) =>
+  ((WHEEL.indexOf(to) - WHEEL.indexOf(from) + 5) % 6) + 1;
 
 function solve() {
-  
-  for (let letter of input) {
-    const distance = distances[previousLetter][letter];
-    console.log(
-      `Ariving at ${previousLetter} ->
-Next destination is ${letter} ->
-Distance is ${distance} ->
-Type of distance value is ${typeof distance} ->
-Travelling...`
-    );
-    distanceTraveled += distance;
-    previousLetter = letter;
+  let at = STARTING_COLOR;
+  let total = 0;
+
+  for (const colour of program) {
+    total += distance(at, colour);
+    at = colour;
   }
 
-  return distanceTraveled;
+  return total;
 }
 
-console.log("Part 1:", solve());
+console.log('Part 1:', solve());
