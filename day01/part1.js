@@ -4,7 +4,8 @@
 import { readInput } from '../lib/input.js';
 
 const input = readInput(import.meta.dirname);
-const ids = input.split('\n').map(Number);
+const lines = input.split('\n');
+const ids = lines.map(Number);
 
 function solve() {
 

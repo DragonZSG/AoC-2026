@@ -5,49 +5,39 @@ import { readInput } from '../lib/input.js';
 
 const input = readInput(import.meta.dirname);
 const lines = input.split('\n');
-const numRows = lines.length;
-const numColumns = lines[0].length;
 
-let stepSize = Math.min(numRows, numColumns) - 1;
+const TREE = '#';
+const isTree = (row, col) => lines[row]?.[col] === TREE;
 
-function validateInput() {
-  return lines.every(row => row.length === numColumns);
-}
-
-function validateCoords(startIndex, startRow, stepSize) {
-  return startIndex + stepSize < numColumns && startRow + stepSize < numRows;
-}
-
-function checkSquare(startIndex, startRow, stepSize) {
-  const endIndex = startIndex + stepSize;
-  const endRow = startRow + stepSize;
-  if (!validateCoords(startIndex, startRow, stepSize)) throw new Error('coords out of bounds');
-  let count = 0;
-  const maxRot = stepSize - 1;
-  let rot = 0;
-  while (rot <= maxRot) {
-    const topLeft = lines[startRow][startIndex + rot] === '#';
-    const topRight = lines[startRow + rot][endIndex] === '#';
-    const bottomLeft = lines[endRow - rot][startIndex] === '#';
-    const bottomRight = lines[endRow][endIndex - rot] === '#';
-    if (topLeft && topRight && bottomLeft && bottomRight) count ++;
-    rot++;
+const trees = [];
+for (let row = 0; row < lines.length; row++) {
+  for (let col = 0; col < lines[row].length; col++) {
+    if (isTree(row, col)) trees.push([row, col]);
   }
-  return count;
 }
 
+// Count squares at any rotation. Any two trees could be one side of a square.
+// Turning that side 90 degrees, from (rowStep, colStep) to (colStep, -rowStep),
+// gives the offset from both trees to the other two corners.
+//
+// Going round a square in the direction of that turn, each of its four sides
+// is a matching pair, so every square is found four times.
 function solve() {
-  if (!validateInput()) throw new Error('Input rows are not the same length');
-  let count = 0;
-  while (stepSize >= 1) {
-    for (let i = 0; i + stepSize < numColumns; i++) {
-      for (let r = 0; r + stepSize < numRows; r++) {
-        count += checkSquare(i, r, stepSize);
+  let sightings = 0;
+
+  for (const [row1, col1] of trees) {
+    for (const [row2, col2] of trees) {
+      const rowStep = row2 - row1;
+      const colStep = col2 - col1;
+      if (rowStep === 0 && colStep === 0) continue; // the same tree twice
+
+      if (isTree(row2 + colStep, col2 - rowStep) && isTree(row1 + colStep, col1 - rowStep)) {
+        sightings++;
       }
     }
-    stepSize--;
   }
-  return count;
+
+  return sightings / 4;
 }
 
 console.log('Part 2:', solve());
