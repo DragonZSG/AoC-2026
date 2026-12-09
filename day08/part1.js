@@ -1,8 +1,6 @@
 // Advent of Code 2026, Day 8, Part 1
 // https://adventofcode.com/2026/day/8
 
-import { readInput } from '../lib/input.js';
-
 const seed = 'jshtfdmc';
 const passwordStart = 1345;
 const passwordLength = 16;
